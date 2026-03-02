@@ -1,0 +1,74 @@
+﻿<Window x:Class="HikCamera.MainWindow"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"        
+        Height="650" Width="1000" WindowStyle="None" Topmost="True" ShowInTaskbar="False"
+        xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        BorderBrush="Black" BorderThickness="20 20 20 20" RenderOptions.EdgeMode="Aliased" UseLayoutRounding="True"
+        ResizeMode="CanResizeWithGrip" Loaded="Window_Loaded"        
+        >  
+
+    <Window.Resources>
+       
+    </Window.Resources>
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome NonClientFrameEdges="None"
+                        GlassFrameThickness="10"
+                        ResizeBorderThickness="30"
+                        CaptionHeight="0"
+                        UseAeroCaptionButtons="True"                      
+                        CornerRadius="2">
+        </WindowChrome>
+    </WindowChrome.WindowChrome>
+
+    <materialDesign:DrawerHost x:Name="drawerHost">
+        <materialDesign:DrawerHost.BottomDrawerContent>
+            <Grid Margin="0 20 0 0">
+                <WindowsFormsHost >
+                    <ElementHost>
+                        <DockPanel Background="Black">
+                            <Button Name="btnCaptureBMP" Visibility="Collapsed" Style="{DynamicResource ButtonPrimary}" FontSize="{StaticResource SubHeadFontSize}" Content="BMP抓图" Height="40" Margin="50 10 10 0" Click="btnCaptureBMP_Click"/>
+                            <Button Name="btnCaptureJPEG" Visibility="Collapsed" Style="{DynamicResource ButtonPrimary}" FontSize="{StaticResource SubHeadFontSize}" Content="JPEG抓图" Height="40" Margin="10 10 10 0" Click="btnCaptureJPEG_Click"/>
+                            <Button Name="btnStartRecord" Visibility="Collapsed" Style="{DynamicResource ButtonPrimary}" FontSize="{StaticResource SubHeadFontSize}" Content="开始录像" MinWidth="100" Height="40" Margin="10 10 10 0" Click="btnStartRecord_Click"/>                           
+                            <Button Name="CloseBtn" Style="{DynamicResource ButtonPrimary}" FontSize="{StaticResource SubHeadFontSize}" Content="退出" MinWidth="100" Height="40" Margin="10 10 50 0" HorizontalAlignment="Right" VerticalAlignment="Center" Click="CloseBtn_Click"/>
+                         
+                        </DockPanel>
+                    </ElementHost>
+                </WindowsFormsHost>
+            </Grid>
+        </materialDesign:DrawerHost.BottomDrawerContent>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="0"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <WindowsFormsHost Grid.Row="0" Grid.Column="0" Margin="2">
+                    <wf:PictureBox x:Name="RealPlayWnd1" BackColor="#256848" DoubleClick="OpenDrawer" MouseDown="PictureBox_MouseDown" MouseMove="PictureBox_MouseMove" MouseUp="PictureBox_MouseUp"/>
+                </WindowsFormsHost>
+                <WindowsFormsHost Grid.Row="0" Grid.Column="1" Margin="2">
+                    <wf:PictureBox x:Name="RealPlayWnd2" BackColor="#256848" DoubleClick="OpenDrawer" MouseDown="PictureBox_MouseDown" MouseMove="PictureBox_MouseMove" MouseUp="PictureBox_MouseUp"/>
+                </WindowsFormsHost>
+                <WindowsFormsHost Grid.Row="1" Grid.Column="0" Margin="2">
+                    <wf:PictureBox x:Name="RealPlayWnd3" BackColor="#256848" DoubleClick="OpenDrawer" MouseDown="PictureBox_MouseDown" MouseMove="PictureBox_MouseMove" MouseUp="PictureBox_MouseUp"/>
+                </WindowsFormsHost>
+                <WindowsFormsHost Grid.Row="1" Grid.Column="1" Margin="2">
+                    <wf:PictureBox x:Name="RealPlayWnd4" BackColor="#256848" DoubleClick="OpenDrawer" MouseDown="PictureBox_MouseDown" MouseMove="PictureBox_MouseMove" MouseUp="PictureBox_MouseUp"/>
+                </WindowsFormsHost>
+            </Grid>
+            <ListBox x:Name="listViewIPChannel" Grid.Column="1">
+               
+            </ListBox>
+        </Grid>
+    </materialDesign:DrawerHost>
+</Window>

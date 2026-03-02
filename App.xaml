@@ -1,0 +1,67 @@
+﻿<prism:PrismApplication x:Class="Simbo.ToolBox.HikCamera.App"
+             xmlns:local="clr-namespace:Simbo.ToolBox.HikCamera"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:hc="https://handyorg.github.io/handycontrol"
+            xmlns:prism="http://prismlibrary.com/" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                        >
+    <Application.Resources>
+        <ResourceDictionary>
+           
+            
+            <!--<ResourceDictionary.MergedDictionaries>
+                --><!-- 主题选择 Light/Dark --><!--
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml"/>
+                --><!-- 控件默认样式 -->
+                <!--<ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml"/>-->
+                <!-- 主色（如 DeepPurple） --><!--
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.DeepPurple.xaml"/>
+                --><!-- 强调色（如 Lime） -->
+                <!--<ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Accent/MaterialDesignColor.Lime.xaml"/>--><!--
+            </ResourceDictionary.MergedDictionaries>-->
+
+            <ResourceDictionary.MergedDictionaries>
+                <hc:ThemeResources />
+                <hc:Theme />
+
+                <!-- This is the current way to set up your app's initial theme -->
+                <!-- PrimaryColor and SecondaryColor also support the constant string "Inherit" to specify the color should use the system theme accent color -->
+                <!--<materialDesign:BundledTheme BaseTheme="Inherit"
+                                ColorAdjustment="{materialDesign:ColorAdjustment}"
+                                PrimaryColor="DeepPurple"
+                                SecondaryColor="Lime" />-->
+
+                <!--
+   If you would prefer to use your own colors, there is an option for that as well:
+   PrimaryColor and SecondaryColor also support the constant string "Inherit" to specify the color should use the system theme accent color
+   -->
+                <!--<materialDesign:CustomColorTheme BaseTheme="Light" PrimaryColor="Aqua" SecondaryColor="#FF006400" />-->
+
+                <!-- You can also use the built-in theme dictionaries: -->
+                <!--
+   <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
+   <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.DeepPurple.xaml" />
+   <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Secondary/MaterialDesignColor.Lime.xaml" />
+   -->
+
+
+                <!-- NB: If you're migrating and not wanting to update your brushes, you will want this resource dictionary for the old brush names: -->
+                <!--<ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />-->
+
+                <!--<ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />-->
+
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="MessageBoxCustom" TargetType="hc:MessageBox" BasedOn="{StaticResource {x:Type hc:MessageBox}}">
+                <Setter Property="NonClientAreaBackground" Value="#2F6DF7"/>
+                <Setter Property="OtherButtonHoverBackground" Value="#888580"/>
+                <Setter Property="OtherButtonForeground" Value="White"/>
+                <Setter Property="OtherButtonHoverForeground" Value="White"/>
+                <Setter Property="NonClientAreaForeground" Value="White"/>
+                <Setter Property="CloseButtonForeground" Value="White"/>
+                <Setter Property="Height" Value="60"/>
+                <Setter Property="Icon" Value="../Icons/logo.png"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</prism:PrismApplication>
